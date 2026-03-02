@@ -1,0 +1,184 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-blur: blur(10px);
+    --text-primary: #ffffff;
+    --accent: #4cc9f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Parallax Starfield */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+#starfield {
+    background: transparent url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/1231630/stars.png') repeat;
+    animation: parallax 100s linear infinite;
+}
+
+#starfield2 {
+    background: transparent url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/1231630/stars.png') repeat;
+    background-size: 80%;
+    opacity: 0.5;
+    animation: parallax 150s linear infinite;
+}
+
+@keyframes parallax {
+    from { background-position: 0 0; }
+    to { background-position: -10000px 5000px; }
+}
+
+/* Glassmorphism UI */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    padding: 10px 20px;
+    z-index: 100;
+    max-width: 95vw;
+    overflow-x: auto;
+}
+
+.nav-item {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(255, 255, 255, 0.2);
+    opacity: 1;
+}
+
+.nav-divider {
+    width: 1px;
+    background: var(--glass-border);
+    margin: 5px 0;
+}
+
+/* Planet Display */
+#app {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 80px;
+}
+
+.view {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.view.active {
+    display: flex;
+}
+
+.planet-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    animation: fadeIn 1s ease;
+}
+
+.sphere {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    box-shadow: inset -20px -20px 50px rgba(0,0,0,0.8), 
+                0 0 40px var(--planet-glow, #fff);
+    background-size: cover;
+    position: relative;
+    animation: rotate 20s linear infinite;
+    transition: all 0.5s ease;
+}
+
+@keyframes rotate {
+    from { background-position: 0 0; }
+    to { background-position: -600px 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.planet-info {
+    padding: 24px;
+    max-width: 500px;
+    text-align: center;
+}
+
+/* Comparison View */
+.comparison-container {
+    padding: 40px;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.comp-card {
+    padding: 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+    .sphere {
+        width: 200px;
+        height: 200px;
+    }
+}

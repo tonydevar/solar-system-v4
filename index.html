@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Explorer v4</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="starfield" class="stars"></div>
+    <div id="starfield2" class="stars"></div>
+    <div id="starfield3" class="stars"></div>
+
+    <main id="app">
+        <section id="explorer-view" class="view active">
+            <div class="planet-container">
+                <div id="current-planet-sphere" class="sphere"></div>
+                <div class="planet-info glass">
+                    <h1 id="planet-name">Sun</h1>
+                    <p id="planet-description">The center of our solar system.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison-view" class="view">
+            <div class="comparison-container glass">
+                <h2>Planet Comparison</h2>
+                <div class="comparison-grid" id="comparison-grid">
+                    <!-- Comparison data injected here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav glass">
+        <button class="nav-item active" data-planet="sun">Sun</button>
+        <button class="nav-item" data-planet="mercury">Mercury</button>
+        <button class="nav-item" data-planet="venus">Venus</button>
+        <button class="nav-item" data-planet="earth">Earth</button>
+        <button class="nav-item" data-planet="mars">Mars</button>
+        <button class="nav-item" data-planet="jupiter">Jupiter</button>
+        <button class="nav-item" data-planet="saturn">Saturn</button>
+        <button class="nav-item" data-planet="uranus">Uranus</button>
+        <button class="nav-item" data-planet="neptune">Neptune</button>
+        <div class="nav-divider"></div>
+        <button id="toggle-comparison" class="nav-item secondary">Compare</button>
+    </nav>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
